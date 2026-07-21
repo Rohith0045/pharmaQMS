@@ -1,0 +1,20 @@
+================================================================================
+INCOMING QUALITY CONTROL DISCREPANCY NOTIFICATION - API RAW MATERIAL
+================================================================================
+Company: SynthoPharm Manufacturing Ltd.
+Date: April 02, 2026
+Product Name: Atorvastatin Calcium Bulk API (Micronized)
+Product Type: Active Pharmaceutical Ingredient (API)
+Dosage Form: Bulk Powder
+Batch Number: ATV-API-7721
+Supplier Site: Vizag Fine Chemical Works (Site B)
+Quantity Received: 500 kg (Drum Lot 01 to 20)
+
+TEST RESULTS SUMMARY:
+- Parameter 1: Purity Assay by HPLC -> Result: 97.1% (Specification: 98.5% - 101.5%) -> OUT OF SPECIFICATION (OOS)
+- Parameter 2: Related Substances (Impurity C) -> Result: 0.42% (Specification: <= 0.15%) -> HIGH IMPURITY
+- Parameter 3: Water Content (KF) -> Result: 4.8% (Specification: <= 3.5%)
+
+INVESTIGATION REQUEST:
+Material quarantined under yellow QA holding lock. Request vendor root cause analysis into crystallizer washing procedure and drying temperature logs.
+================================================================================
