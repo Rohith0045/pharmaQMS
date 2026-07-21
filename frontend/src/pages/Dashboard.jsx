@@ -16,8 +16,9 @@ export const Dashboard = () => {
   const [analytics, setAnalytics] = useState(null);
 
   useEffect(() => {
+    const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
     dispatch(fetchComplaints());
-    axios.get('http://localhost:8000/api/analytics/overview')
+    axios.get(`${apiBase}/analytics/overview`)
       .then((res) => setAnalytics(res.data))
       .catch((err) => console.error('Failed to load analytics', err));
   }, [dispatch]);

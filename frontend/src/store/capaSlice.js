@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:8000/api';
+const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
 
 export const fetchCapas = createAsyncThunk('capa/fetchCapas', async () => {
   const response = await axios.get(`${API_BASE}/capa/`);

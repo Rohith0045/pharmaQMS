@@ -24,8 +24,9 @@ export const GroqModal = () => {
     setValidating(true);
     setStatusMsg(null);
     try {
+      const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
       const res = await axios.post(
-        'http://localhost:8000/api/health/validate-groq-key',
+        `${apiBase}/health/validate-groq-key`,
         {},
         { headers: { 'X-Groq-Api-Key': inputKey.trim() } }
       );
