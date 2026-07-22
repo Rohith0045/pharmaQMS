@@ -104,6 +104,14 @@ def run_agent_workflow_and_save(db: Session, complaint: Complaint, raw_text: str
     return complaint
 
 
+def generate_unique_complaint_id(db: Session) -> str:
+    existing_ids = set(c[0] for c in db.query(Complaint.id).all())
+    count = 1
+    while f"CMP-2026-{count:03d}" in existing_ids:
+        count += 1
+    return f"CMP-2026-{count:03d}"
+
+
 @router.get("/", response_model=List[ComplaintResponse])
 def list_complaints(
     risk_level: Optional[str] = None,
@@ -144,8 +152,7 @@ def create_complaint(
     x_groq_api_key: Optional[str] = Header(None),
     db: Session = Depends(get_db)
 ):
-    count = db.query(Complaint).count() + 1
-    new_id = f"CMP-2026-{count:03d}"
+    new_id = generate_unique_complaint_id(db)
     
     complaint = Complaint(
         id=new_id,
@@ -186,8 +193,7 @@ async def upload_complaint_document(
     if not raw_text:
         raw_text = f"Uploaded document: {file.filename}. Content processing completed."
 
-    count = db.query(Complaint).count() + 1
-    new_id = f"CMP-2026-{count:03d}"
+    new_id = generate_unique_complaint_id(db)
     
     complaint = Complaint(
         id=new_id,

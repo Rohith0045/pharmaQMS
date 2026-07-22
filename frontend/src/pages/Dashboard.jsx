@@ -9,6 +9,7 @@ import {
 } from 'recharts';
 import { FileText, AlertOctagon, CheckSquare, Layers, TrendingUp, PlusCircle } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE } from '../store/apiConfig';
 
 export const Dashboard = () => {
   const dispatch = useDispatch();
@@ -16,9 +17,8 @@ export const Dashboard = () => {
   const [analytics, setAnalytics] = useState(null);
 
   useEffect(() => {
-    const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
     dispatch(fetchComplaints());
-    axios.get(`${apiBase}/analytics/overview`)
+    axios.get(`${API_BASE}/analytics/overview`)
       .then((res) => setAnalytics(res.data))
       .catch((err) => console.error('Failed to load analytics', err));
   }, [dispatch]);

@@ -23,8 +23,10 @@ export const NewComplaint = () => {
   });
 
   const [selectedFile, setSelectedFile] = useState(null);
+  const [submitError, setSubmitError] = useState(null);
 
   const handleSampleClick = (type) => {
+    setSubmitError(null);
     if (type === 'critical_sterility') {
       setFormData({
         title: 'Critical Foreign Particulate in Ceftriaxone 1g Injectable Vials',
@@ -66,20 +68,30 @@ export const NewComplaint = () => {
 
   const handleSubmitText = async (e) => {
     e.preventDefault();
-    const res = await dispatch(createComplaint(formData));
-    if (res.payload?.id) {
-      navigate(`/complaints/${res.payload.id}`);
+    setSubmitError(null);
+    try {
+      const res = await dispatch(createComplaint(formData)).unwrap();
+      if (res?.id) {
+        navigate(`/complaints/${res.id}`);
+      }
+    } catch (err) {
+      setSubmitError(typeof err === 'string' ? err : 'Failed to submit complaint. Please ensure the backend API is running.');
     }
   };
 
   const handleSubmitFile = async (e) => {
     e.preventDefault();
     if (!selectedFile) return;
-    const uploadData = new FormData();
-    uploadData.append('file', selectedFile);
-    const res = await dispatch(uploadComplaintDocument(uploadData));
-    if (res.payload?.id) {
-      navigate(`/complaints/${res.payload.id}`);
+    setSubmitError(null);
+    try {
+      const uploadData = new FormData();
+      uploadData.append('file', selectedFile);
+      const res = await dispatch(uploadComplaintDocument(uploadData)).unwrap();
+      if (res?.id) {
+        navigate(`/complaints/${res.id}`);
+      }
+    } catch (err) {
+      setSubmitError(typeof err === 'string' ? err : 'Failed to ingest document. Please ensure the backend API is running.');
     }
   };
 
@@ -140,6 +152,17 @@ export const NewComplaint = () => {
           <Upload size={18} /> Document Ingestion (PDF / Email Upload)
         </button>
       </div>
+
+      {submitError && (
+        <div style={{
+          background: 'rgba(239,68,68,0.15)', border: '1px solid #ef4444',
+          borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem', color: '#fca5a5',
+          display: 'flex', alignItems: 'center', gap: '0.75rem'
+        }}>
+          <AlertOctagon size={20} style={{ color: '#ef4444' }} />
+          <span>{submitError}</span>
+        </div>
+      )}
 
       {aiAnalyzing ? (
         <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>

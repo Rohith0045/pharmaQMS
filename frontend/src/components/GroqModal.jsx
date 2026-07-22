@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setGroqApiKey, setShowKeyModal } from '../store/uiSlice';
 import { Key, CheckCircle, AlertCircle, Cpu, X } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE } from '../store/apiConfig';
 
 export const GroqModal = () => {
   const dispatch = useDispatch();
@@ -24,9 +25,8 @@ export const GroqModal = () => {
     setValidating(true);
     setStatusMsg(null);
     try {
-      const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
       const res = await axios.post(
-        `${apiBase}/health/validate-groq-key`,
+        `${API_BASE}/health/validate-groq-key`,
         {},
         { headers: { 'X-Groq-Api-Key': inputKey.trim() } }
       );

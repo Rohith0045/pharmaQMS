@@ -1,16 +1,24 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
+import { API_BASE } from './apiConfig';
 
-export const fetchCapas = createAsyncThunk('capa/fetchCapas', async () => {
-  const response = await axios.get(`${API_BASE}/capa/`);
-  return response.data;
+export const fetchCapas = createAsyncThunk('capa/fetchCapas', async (_, { rejectWithValue }) => {
+  try {
+    const response = await axios.get(`${API_BASE}/capa/`);
+    return response.data;
+  } catch (err) {
+    return rejectWithValue(err.response?.data?.detail || err.message);
+  }
 });
 
-export const updateCapaStatus = createAsyncThunk('capa/updateCapaStatus', async ({ id, capaData }) => {
-  const response = await axios.patch(`${API_BASE}/capa/${id}`, capaData);
-  return response.data;
+export const updateCapaStatus = createAsyncThunk('capa/updateCapaStatus', async ({ id, capaData }, { rejectWithValue }) => {
+  try {
+    const response = await axios.patch(`${API_BASE}/capa/${id}`, capaData);
+    return response.data;
+  } catch (err) {
+    return rejectWithValue(err.response?.data?.detail || err.message);
+  }
 });
 
 const capaSlice = createSlice({
